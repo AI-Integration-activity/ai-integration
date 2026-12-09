@@ -1,14 +1,19 @@
-const API_URL = 'http://localhost:3000';
+import axios from 'axios';
 
-export const getToken = () => localStorage.getItem('token');
-export const setToken = (t) => t ? localStorage.setItem('token', t) : localStorage.removeItem('token');
+const api = axios.create({
+  baseURL: 'http://localhost:3000/api' // The /api is back here!
+});
 
-export async function api(path, options = {}) {
-  const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
-  const token = getToken();
-  if (token) headers.Authorization = `Bearer ${token}`;
-  const res = await fetch(`${API_URL}${path}`, { ...options, headers });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'Request failed');
-  return data;
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+export function setToken(token) {
+  if (token) localStorage.setItem('token', token);
+  else localStorage.removeItem('token');
 }
+
+export { api };
+export default api;
