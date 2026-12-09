@@ -1,67 +1,31 @@
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
-import { getToken, setToken } from './api.js';
-import Login from './pages/Login.jsx';
-import Register from './pages/Register.jsx';
-import Chat from './pages/Chat.jsx'; // 1. Added Chat import
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import Chat from './pages/Chat';
+import History from './pages/History';
+import Saved from './pages/Saved';
+import About from './pages/About'; // <-- ADD THIS
 
+export const APP_VERSION = 'v1.2.0 (Chat History)';
 
-const APP_VERSION = "v1.1.0 (AI Chat)"; 
-
-function Dashboard({ onLogout }) {
-  const nav = useNavigate(); // 2. Added nav to Dashboard
-
-  return (
-    <div className="auth-wrapper page-transition">
-      <div className="auth-card" style={{ textAlign: 'center' }}>
-        <h2 style={{ color: 'var(--primary)' }}>Welcome!</h2>
-        <p style={{ marginBottom: '20px', color: 'var(--text-muted)' }}>
-          You are securely logged in. Try out the new AI Assistant!
-        </p>
-        
-        {/* 3. Added button to navigate to Chat */}
-        <button onClick={() => nav('/chat')} style={{ marginBottom: '12px', background: 'var(--primary)' }}>
-          Open AI Chat
-        </button>
-        
-        <button onClick={onLogout} style={{ background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--text-muted)', boxShadow: 'none' }}>
-          Logout
-        </button>
-      </div>
-    </div>
-  );
+function Protected({ children }) {
+  const token = localStorage.getItem('token');
+  return token ? children : <Navigate to="/login" replace />;
 }
 
 export default function App() {
-  const [token, setTokenState] = useState(getToken());
-  const nav = useNavigate();
-
-  const logout = () => { 
-    setToken(null); 
-    setTokenState(null); 
-    nav('/login'); 
-  };
-
   return (
-    <div className="app-container">
-      <div className="main-content">
-        <Routes>
-          <Route path="/login" element={<Login onLogin={setTokenState} />} />
-          <Route path="/register" element={<Register onLogin={setTokenState} />} />
-          <Route path="/dashboard" element={token ? <Dashboard onLogout={logout} /> : <Navigate to="/login" />} />
-          
-          {/* 4. Added protected Chat route */}
-          <Route path="/chat" element={token ? <Chat /> : <Navigate to="/login" />} />
-          
-          <Route path="*" element={<Navigate to={token ? '/dashboard' : '/login'} />} />
-        </Routes>
-      </div>
-      
-      {/* FOOTER */}
-      <footer className="app-footer">
-        <p>Group 6: AI Integration System</p>
-        <span className="version-badge">{APP_VERSION}</span>
-      </footer>
-    </div>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
+      <Route path="/chat" element={<Protected><Chat /></Protected>} />
+      <Route path="/history" element={<Protected><History /></Protected>} />
+      <Route path="/saved" element={<Protected><Saved /></Protected>} />
+      <Route path="/about" element={<Protected><About /></Protected>} /> {/* <-- ADD THIS */}
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
   );
 }

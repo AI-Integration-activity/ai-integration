@@ -1,45 +1,72 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { api, setToken } from '../api.js';
+import { api, setToken } from '../api';
 
-export default function Login({ onLogin }) {
-  const [email, setEmail] = useState(''); 
+export default function Login() {
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [err, setErr] = useState(''); 
-  const nav = useNavigate();
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
-  const submit = async (e) => {
-    e.preventDefault(); setErr('');
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
     try {
-      const data = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
-      setToken(data.token); 
-      onLogin(data.token); 
-      nav('/dashboard');
-    } catch (e) { setErr(e.message); }
+      const res = await api.post('/auth/login', { email, password });
+      setToken(res.data.token);
+      localStorage.setItem('email', res.data.user.email);
+      navigate('/dashboard');
+    } catch (err) {
+      setError(err.response?.data?.error || 'Request failed with status code 401');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="auth-wrapper page-transition">
-      <h1 className="auth-title">AI Integration System</h1>
-      <p className="auth-subtitle">Welcome back! Please log in to continue.</p>
-      
+      <div className="auth-header">
+        <h1>AI INTEGRATION SYSTEM</h1>
+        <p>Welcome back! Please log in to continue.</p>
+      </div>
+
       <div className="auth-card">
-        <div className="auth-orb-container">
-          <div className="auth-orb">
-            <div className="auth-orb-face"><div className="auth-eye"></div><div className="auth-eye"></div></div>
-          </div>
+        <div className="auth-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
         </div>
 
-        <form onSubmit={submit}>
-          <input type="email" placeholder="Email Address" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-          {err && <p className="err" style={{ marginBottom: '16px' }}>{err}</p>}
-          <button type="submit">Login</button>
+        {error && <div style={{ color: '#ef4444', textAlign: 'center', marginBottom: '15px', fontSize: '14px' }}>{error}</div>}
+
+        <form onSubmit={handleLogin} className="auth-form">
+          <input 
+            type="email" 
+            placeholder="Email address" 
+            value={email} 
+            onChange={(e) => setEmail(e.target.value)} 
+            required 
+            className="auth-input"
+          />
+          <input 
+            type="password" 
+            placeholder="Password" 
+            value={password} 
+            onChange={(e) => setPassword(e.target.value)} 
+            required 
+            className="auth-input"
+          />
+          <button type="submit" disabled={loading} className="auth-button">
+            {loading ? 'Logging in...' : 'Login'}
+          </button>
         </form>
         
-        <div className="auth-toggle">
+        <p className="auth-footer">
           Don't have an account? <Link to="/register">Register here</Link>
-        </div>
+        </p>
       </div>
     </div>
   );
