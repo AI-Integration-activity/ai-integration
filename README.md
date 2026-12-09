@@ -63,14 +63,6 @@ Expected output when complete:
 - Refreshing the page preserves the session
 - Logout clears the token and returns to the login page
 
-### v1.0.1 — Authentication Bug Fixes
-Owner: Princess Millan Gomisong
-Status: Planned
-
-Expected output when complete:
-- All bugs filed by QA against v1.0.0 are resolved
-- Regression tests confirm no previously-working feature broke
-- QA signs off with a passing test summary
 
 ### v1.1.0 — AI Chat Assistant
 Owner: Jihara Cayongcong
@@ -84,6 +76,9 @@ Expected output when complete:
 - Conversation and message history persisted to PostgreSQL
 - Chat page is reachable from the dashboard
 - APP_VERSION updated to v1.1.0 (AI Chat)
+
+
+--NEXT GAM ON
 
 ### v1.2.0 — Chat History and Saved Outputs
 Owner: Princess Millan Gomisong
