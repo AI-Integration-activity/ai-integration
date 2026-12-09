@@ -1,0 +1,64 @@
+.list-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #d8b4fe 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 40px 20px;
+}
+.list-container { max-width: 800px; margin: 0 auto; }
+.btn-back {
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #1e1b4b;
+  margin-bottom: 24px;
+}
+.btn-back:hover { background: white; }
+.list-title { color: #1e1b4b; font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.list-subtitle { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 20px 0 rgba(31, 38, 135, 0.05);
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.glass-card.saved { border-left: 4px solid #f59e0b; }
+
+.glass-card h3 { color: #1e1b4b; margin: 0 0 6px 0; font-size: 16px; }
+.glass-card p { color: #64748b; margin: 0; font-size: 13px; white-space: pre-wrap; }
+.glass-card .meta { font-size: 11px; color: #94a3b8; margin-top: 8px; display: block; }
+
+.btn-delete {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+.btn-delete:hover { background: #dc2626; }
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  color: #64748b;
+}
+.empty-state h2 { font-size: 48px; margin: 0 0 16px 0; }
+.empty-state button {
+  margin-top: 16px; padding: 12px 24px; background: #8b5cf6;
+  color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;
+}

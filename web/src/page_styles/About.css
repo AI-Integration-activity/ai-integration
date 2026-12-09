@@ -1,0 +1,110 @@
+.about-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #d8b4fe 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.about-container {
+  max-width: 800px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.about-glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  padding: 40px;
+  border-radius: 24px;
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.about-header h1 {
+  color: #1e1b4b;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  letter-spacing: 1px;
+}
+
+.about-header p {
+  color: #64748b;
+  font-size: 15px;
+  margin: 0;
+}
+
+.about-section {
+  margin-bottom: 24px;
+}
+
+.about-section h3 {
+  color: #1e1b4b;
+  font-size: 18px;
+  margin: 0 0 12px 0;
+  border-bottom: 2px solid rgba(139, 92, 246, 0.2);
+  padding-bottom: 6px;
+  display: inline-block;
+}
+
+.about-section p {
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 10px 0;
+}
+
+.about-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.about-list li {
+  color: #334155;
+  font-size: 14px;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.about-list li::before {
+  content: '🚀';
+  font-size: 16px;
+}
+
+.about-footer {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.about-footer p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.btn-back-about {
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #1e1b4b;
+  margin-bottom: 24px;
+  transition: background 0.2s;
+}
+.btn-back-about:hover { background: white; }
