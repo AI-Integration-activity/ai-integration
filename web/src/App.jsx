@@ -7,7 +7,7 @@ import History from './pages/History';
 import Saved from './pages/Saved';
 import About from './pages/About'; // <-- ADD THIS
 
-export const APP_VERSION = 'v1.2.0 (Chat History)';
+export const APP_VERSION = 'v1.3.0 (Desktop)';
 
 function Protected({ children }) {
   const token = localStorage.getItem('token');
